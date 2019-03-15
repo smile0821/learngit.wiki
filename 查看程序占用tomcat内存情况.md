@@ -1,8 +1,8 @@
 最近，公司线上tomcat经常无缘无辜宕机，总结了一下定位问题的方法，仅供参考：
 报错信息：
 Maximum number of threads (200) created for connector with address null and port 9443
-# There is insufficient memory for the Java Runtime Environment to continue.
-# Cannot create GC thread. Out of system resources.
+/# There is insufficient memory for the Java Runtime Environment to continue.
+/# Cannot create GC thread. Out of system resources.
 一、查看当前用户线程和文件句柄数是否超出限制</br>
 （1）显示当前用户进程限制：ulimit -a  </br>
 显示结果：

@@ -274,3 +274,4 @@ PRIMARY> db.isMaster()
  
 上述默认设计的确有些不合理，config server的异常不应该去影响shard，而且最终的问题的表象也很不明确，在3.4大版本里，MongoDB也会对这块进行修改去掉这个参数，默认不会有recoverShardingState的逻辑，具体参考SERVER-24465。
 除标识的引用链接外，所有文章皆为原创或基于官方网站、书籍的知识提取，可任意无署名转载，演绎。
+https://www.cnblogs.com/leohahah/p/8652572.html

@@ -1,11 +1,11 @@
-##服务器信息
+## 服务器信息
 &nbsp;&nbsp;服务器两台：10.146.157.115 | 10.93.156.243
 mongos：10.146.157.115:20000[mongs] | 10.93.156.243:20000[mongos]
 config：10.146.157.115:21000[mongoconfig] | 10.146.157.115:21001[mongoconfig] | 10.93.156.243:21000[mongoconfig]
 shard1：10.146.157.115:22001[shard1] | 10.93.156.243:22001[shard1] | 10.93.156.243:22011[shard2]
 shard2：10.146.157.115:22002[shard2] | 10.93.156.243:22002[shard3] | 10.93.156.243:22012[shard4]
 注：[]中是对应服务器上的文件夹名称
-##前期准备
+## 前期准备
 ```
 10.146.157.115:
 mkdir -p /u01/data/mongoDB/mongos/{log}
@@ -22,7 +22,7 @@ mkdir -p /u01/data/mongoDB/shard2/{data,log}
 mkdir -p /u01/data/mongoDB/shard3/{data,log}
 mkdir -p /u01/data/mongoDB/shard4/{data,log}
 ```
-##启动config
+## 启动config
 启动三个配置，在两台服务器中对应文件夹下创建，同一台服务器中启动两个的，只修改端口号
 vi /u01/data/mongoDB/mongoconfig/mongoconf.conf
 ```
@@ -56,8 +56,8 @@ cfg = rs.conf()
 cfg.members[0].priority=1
 rs.reconfig(cfg);
 ```
-##配置shard集群
-###shard1配置
+## 配置shard集群
+### shard1配置
 vi /u01/data/mongoDB/shard1/shard.conf
 ```
 dbpath=/u01/data/mongoDB/shard1/data
@@ -83,7 +83,7 @@ use admin
 shardcfg={_id:"shard1",members:[{_id:0,host:"10.146.157.115:22001"},{_id:1,host:"10.93.156.243:22001",arbiterOnly:true},{_id:2,host:"10.93.156.243:22011"}]}
 rs.initiate(shardcfg);
 ```
-###shard2配置
+### shard2配置
 vi /u01/data/mongoDB/shard2/shard.conf
 ```
 dbpath=/u01/data/mongoDB/shard2/data
@@ -109,7 +109,7 @@ use admin
 shardcfg={_id:"shard2",members:[{_id:0,host:"10.146.157.115:22002"},{_id:1,host:"10.93.156.243:22002",arbiterOnly:true},{_id:2,host:"10.93.156.243:22012"}]}
 rs.initiate(shardcfg);
 ```
-##配置路由服务器
+## 配置路由服务器
 ```
 /u01/data/mongoDB/package/bin/mongos -f /u01/data/mongoDB/mongos/mongos.conf
 use admin
@@ -119,7 +119,7 @@ db.runCommand({enablesharding:"test"});
 db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08757f-ef1d-411b-94cf-e607e4041cc8",key : {_id:"hashed"}})
 ```
 
-##非正常关闭后如何恢复
+## 非正常关闭后如何恢复
 1.删除数据路径下的.lock文件
 2.输入命令mongd --repair
 3.重启mongoDB

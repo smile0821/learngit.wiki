@@ -13,7 +13,6 @@ mkdir -p /u01/data/mongoDB/mongoconf/{data,log}
 mkdir -p /u01/data/mongoDB/mongoconf2/{data,log}
 mkdir -p /u01/data/mongoDB/shard1/{data,log}
 mkdir -p /u01/data/mongoDB/shard2/{data,log}
-touch 
 10.93.156.243:
 mkdir -p /u01/data/mongoDB/mongos/{log}
 mkdir -p /u01/data/mongoDB/mongoconf/{data,log}

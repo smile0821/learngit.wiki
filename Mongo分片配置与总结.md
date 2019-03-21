@@ -41,6 +41,7 @@ configsvr=true  #配置服务器
 replSet=replconf #副本集名称
 ```
 三个配置服务均启动
+
 /u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/mongoconfig/mongoconf.conf
 /u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/mongoconfig2/mongoconf.conf
 /u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/mongoconfig/mongoconf.conf
@@ -120,6 +121,6 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
 ```
 
 ## 非正常关闭后如何恢复
-1.删除数据路径下的.lock文件
-2.输入命令mongd --repair
-3.重启mongoDB
+1. 删除数据路径下的.lock文件
+2. 输入命令mongd --repair
+3. 重启mongoDB

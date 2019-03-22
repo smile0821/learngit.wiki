@@ -140,83 +140,54 @@ db.runCommand({addshard:"shard2/10.146.157.115:22002,10.93.156.243:22002,10.93.1
 db.runCommand({enablesharding:"test"});
 db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08757f-ef1d-411b-94cf-e607e4041cc8",key : {_id:"hashed"}})
 ```
+本地连接mongodb时，注意关闭防火墙
 ## 配置文件参数解释
-```
-# 日志文件位置
-logpath=/data/mongo/mongo.log
+| --quiet  | # 安静输出
+| --port arg | # 指定服务端口号，默认端口27017
+| --bind_ip arg	# 绑定服务IP，若绑定127.0.0.1，则只能本机访问，不指定默认本地所有IP
+--logpath arg	# 指定MongoDB日志文件，注意是指定文件不是目录
+--logappend	# 使用追加的方式写日志
+--pidfilepath arg	# PID File 的完整路径，如果没有设置，则没有PID文件
+--keyFile arg	# 集群的私钥的完整路径，只对于Replica Set 架构有效
+--unixSocketPrefix arg	# UNIX域套接字替代目录,(默认为 /tmp)
+--fork	# 以守护进程的方式运行MongoDB，创建服务器进程
+--auth	# 启用验证
+--cpu	# 定期显示CPU的CPU利用率和iowait
+--dbpath arg	# 指定数据库路径
+--diaglog arg	# diaglog选项 0=off 1=W 2=R 3=both 7=W+some reads
+--directoryperdb	# 设置每个数据库将被保存在一个单独的目录
+--journal	# 启用日志选项，MongoDB的数据操作将会写入到journal文件夹的文件里
+--journalOptions arg	# 启用日志诊断选项
+--ipv6	# 启用IPv6选项
+--jsonp	# 允许JSONP形式通过HTTP访问（有安全影响）
+--maxConns arg	# 最大同时连接数 默认2000
+--noauth	# 不启用验证
+--nohttpinterface	# 关闭http接口，默认关闭27018端口访问
+--noprealloc	# 禁用数据文件预分配(往往影响性能)
+--noscripting	# 禁用脚本引擎
+--notablescan	# 不允许表扫描
+--nounixsocket	# 禁用Unix套接字监听
+--nssize arg (=16)	# 设置信数据库.ns文件大小(MB)
+--objcheck	# 在收到客户数据,检查的有效性，
+--profile arg	# 档案参数 0=off 1=slow, 2=all
+--quota	# 限制每个数据库的文件数，设置默认为8
+--quotaFiles arg	# number of files allower per db, requires --quota
+--rest	# 开启简单的rest API
+--repair	# 修复所有数据库run repair on all dbs
+--repairpath arg	# 修复库生成的文件的目录,默认为目录名称dbpath
+--slowms arg (=100)	# value of slow for profile and console log
+--smallfiles	# 使用较小的默认文件
+--syncdelay arg (=60)	# 数据写入磁盘的时间秒数(0=never,不推荐)
+--sysinfo	# 打印一些诊断系统信息
+--upgrade	# 如果需要升级数据库
+ * Replicaton 参数
 
-bind_ip=127.0.0.1,192.168.144.46
+--------------------------------------------------------------------------------
 
-# 以追加方式写入日志
-logappend=true
 
-# 是否以守护进程方式运行
-fork = true
-
-# 默认27017
-#port = 27017
-
-# 数据库文件位置
-dbpath=/data/mongo
-
-# 启用定期记录CPU利用率和 I/O 等待
-#cpu = true
-
-# 是否以安全认证方式运行，默认是不认证的非安全方式
-#noauth = true
-#auth = true
-
-# 详细记录输出
-#verbose = true
-
-# Inspect all client data for validity on receipt (useful for
-# developing drivers)用于开发驱动程序时验证客户端请求
-#objcheck = true
-
-# Enable db quota management
-# 启用数据库配额管理
-#quota = true
-# 设置oplog记录等级
-# Set oplogging level where n is
-#   0=off (default)
-#   1=W
-#   2=R
-#   3=both
-#   7=W+some reads
-#diaglog=0
-
-# Diagnostic/debugging option 动态调试项
-#nocursors = true
-
-# Ignore query hints 忽略查询提示
-#nohints = true
-# 禁用http界面，默认为localhost：28017
-#nohttpinterface = true
-
-# 关闭服务器端脚本，这将极大的限制功能
-# Turns off server-side scripting.  This will result in greatly limited
-# functionality
-#noscripting = true
-# 关闭扫描表，任何查询将会是扫描失败
-# Turns off table scans.  Any query that would do a table scan fails.
-#notablescan = true
-# 关闭数据文件预分配
-# Disable data file preallocation.
-#noprealloc = true
-# 为新数据库指定.ns文件的大小，单位:MB
-# Specify .ns file size for new databases.
-# nssize = 
-# Replication Options 复制选项
-# in replicated mongo databases, specify the replica set name here
-replSet=testSet
-replIndexPrefetch=_id_only
-# maximum size in megabytes for replication operation log
-#oplogSize=1024
-# path to a key file storing authentication info for connections
-# between replica set members
-#指定存储身份验证信息的密钥文件的路径
-#keyFile=/path/to/keyfile
-```
+--fastsync	# 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步
+--autoresync	# 如果从库与主库同步数据差得多，自动重新同步，
+--oplogSize arg	# 设置oplog的大小(MB)
 
 ## 添加mongodb的启动停止脚本
 groupadd -g 27017 mongod

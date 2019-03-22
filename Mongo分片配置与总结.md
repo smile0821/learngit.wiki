@@ -200,6 +200,46 @@ replIndexPrefetch=_id_only
 #指定存储身份验证信息的密钥文件的路径
 #keyFile=/path/to/keyfile
 ```
+
+## 添加mongodb的启动停止脚本
+groupadd -g 27017 mongod
+useradd -g 27017 -u 27017 mongod
+
+```
+cd /etc/init.d/
+cat mongodb
+#!/bin/bash
+#
+#chkconfig: 2345 80 90
+#description: mongodb
+start() {
+ su - mongod -c "/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/package/mongodb.cnf"
+}
+
+stop() {
+  su - mongod -c "/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/package/mongodb.cnf --shutdown"
+}
+
+case "$1" in
+  start)
+ start
+ ;;
+  stop)
+ stop
+ ;;
+  restart)
+ stop
+ start
+ ;;
+  *)
+ echo $"Usage: $0 {start|stop|restart}"
+ exit 1
+esac
+```
+chkconfig --add mongodb
+chmod +x mongodb
+chkconfig mongodb on
+
 ## 非正常关闭后如何恢复
 1. 删除数据路径下的.lock文件
 2. 输入命令mongd --repair

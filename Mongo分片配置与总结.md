@@ -241,3 +241,5 @@ chkconfig mongodb on
 1. 删除数据路径下的.lock文件
 2. 输入命令mongd --repair
 3. 重启mongoDB
+
+https://www.cnblogs.com/zhanjindong/archive/2013/04/12/3017387.html#top

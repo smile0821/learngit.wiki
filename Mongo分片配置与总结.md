@@ -142,9 +142,9 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
 ```
 本地连接mongodb时，注意关闭防火墙
 ## 配置文件参数解释
-| --quiet  | # 安静输出
-| --port arg | # 指定服务端口号，默认端口27017
-| --bind_ip arg	# 绑定服务IP，若绑定127.0.0.1，则只能本机访问，不指定默认本地所有IP
+| --quiet  | # 安静输出 |
+| --port arg | # 指定服务端口号，默认端口27017 |
+| --bind_ip arg | # 绑定服务IP，若绑定127.0.0.1，则只能本机访问，不指定默认本地所有IP |
 --logpath arg	# 指定MongoDB日志文件，注意是指定文件不是目录
 --logappend	# 使用追加的方式写日志
 --pidfilepath arg	# PID File 的完整路径，如果没有设置，则没有PID文件

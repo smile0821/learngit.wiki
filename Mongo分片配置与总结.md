@@ -61,6 +61,19 @@ cfg = rs.conf()
 cfg.members[0].priority=1
 rs.reconfig(cfg);
 ```
+副本集statestr状态说明</br>
+STARTUP：刚加入到复制集中，配置还未加载 </br>
+STARTUP2：配置已加载完，初始化状态 </br>
+RECOVERING：正在恢复，不适用读 </br>
+ARBITER: 仲裁者 </br>
+DOWN：节点不可到达 </br>
+UNKNOWN：未获取其他节点状态而不知是什么状态，一般发生在只有两个成员的架构</br>
+REMOVED：移除复制集 </br>
+ROLLBACK：数据回滚，在回滚结束时，转移到RECOVERING或SECONDARY状态 </br>
+FATAL：出错。查看日志grep “replSet FATAL”找出错原因，重新做同步 </br>
+PRIMARY：主节点 </br>
+SECONDARY：备份节点 </br>
+
 ## 配置shard集群
 ### shard1配置
 vi /u01/data/mongoDB/shard1/shard.conf

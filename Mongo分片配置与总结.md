@@ -185,8 +185,8 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
  * Replicaton 参数   
 | 参数 | 说明 |    
 |-------------------|-------------------------------:|   
-| --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |
-| --autoresync | # 如果从库与主库同步数据差得多，自动重新同步 | 
+| --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |   
+| --autoresync | # 如果从库与主库同步数据差得多，自动重新同步 |    
 | --oplogSize arg | # 设置oplog的大小(MB) |   
 | --master | # 主库模式 |   
 | --slave | # 从库模式 |   

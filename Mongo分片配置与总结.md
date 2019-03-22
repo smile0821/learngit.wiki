@@ -182,7 +182,7 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
 | --syncdelay arg (=60) | # 数据写入磁盘的时间秒数(0=never,不推荐) |
 | --sysinfo | # 打印一些诊断系统信息 |                      
 | --upgrade | # 如果需要升级数据库 |
- * Replicaton 参数
+ * Replicaton 参数   
 | 参数 | 说明 |    
 |-------------------|-------------------------------:|
 | --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |

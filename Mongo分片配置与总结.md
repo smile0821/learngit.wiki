@@ -183,10 +183,10 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
 | --syncdelay arg (=60) | # 数据写入磁盘的时间秒数(0=never,不推荐) |
 | --sysinfo | # 打印一些诊断系统信息 |                      
 | --upgrade | # 如果需要升级数据库 |
- * Replicaton 参数
+ * Replicaton 参数   
 | 参数 | 说明 |   
 |-------------------|-------------------------------:|    
-| --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |   
+| --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |
 | --autoresync | # 如果从库与主库同步数据差得多，自动重新同步 |    
 | --oplogSize arg | # 设置oplog的大小(MB) |   
 | --master | # 主库模式 |   
@@ -198,7 +198,13 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
 | --configsvr | # 声明这是一个集群的config服务,默认端口27019，默认目录/data/configdb |   
 | --shardsvr | # 声明这是一个集群的分片,默认端口27018 |   
 | --noMoveParanoia | # 关闭偏执为moveChunk数据保存 | 
-
+*手动预先分片
+```
+use test
+for(var i=0;i<40;i++){
+sh.splitAt('test.user',{_id:i*1000})
+}
+```
 ## 添加mongodb的启动停止脚本
 groupadd -g 27017 mongod
 useradd -g 27017 -u 27017 mongod
@@ -237,6 +243,57 @@ esac
 chkconfig --add mongodb
 chmod +x mongodb
 chkconfig mongodb on
+
+## shell脚本自自启动集群
+```
+#!bin/bash
+IP=$1
+PORT=21000
+RELCON=relconfig
+
+if [$2 == 'reset']; then
+   pkill -9 mongo
+   rm -rf /u01/data/mongoDB
+fi
+
+if [$2 == 'config']; then
+  mkdir -p /u01/data/mongoDB/mongoconfig/{data,log}
+  mkdir -p /u01/data/mongoDB/shard1/{data,log}
+  mkidr -p /u01/data/mongoDB/shard2/{data,log}
+  mkdir -p /u01/data/mongoDB/shard3/{data,log}
+  mkdir -p /u01/data/mongoDB/mongos/log
+  
+  vi /u01/data/mongoDB/mongoconfig/mongoconfig.conf <<EOF
+dbpath=/u01/data/mongoDB/shard1/data
+logpath=/u01/data/mongoDB/mongoconfig/log/mongoconfig.log
+port=${PORT}
+bind_ip=0.0.0.0
+logappend=true
+fork=true
+oplogSize=4096
+journal=true
+shardsvr=true
+replSet=replconf
+EOF
+  vi /u01/data/mongoDB/mongoconfig/shard1.conf <<EOF
+...
+EOF   
+vi /u01/data/mongoDB/mongoconfig/shard2.conf <<EOF
+...
+EOF 
+vi /u01/data/mongoDB/mongoconfig/shard3.conf <<EOF
+...
+EOF
+vi /u01/data/mongoDB/mongoconfig/momgos.conf <<EOF
+...
+EOF 
+
+/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/mongoconfig/mongoconfig.conf
+/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/shard1/shard.conf
+/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/shard2/shard.conf
+/u01/data/mongoDB/package/bin/mongod -f /u01/data/mongoDB/shard3/shard.conf
+fi
+```
 
 ## 非正常关闭后如何恢复
 1. 删除数据路径下的.lock文件

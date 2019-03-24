@@ -185,18 +185,7 @@ db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08
  * Replicaton 参数   
 | 参数 | 说明 |    
 |-------------------|-------------------------------:|   
-| --fastsync | # 从一个dbpath里启用从库复制服务，该dbpath的数据库是主库的快照，可用于快速启用同步 |   
-| --autoresync | # 如果从库与主库同步数据差得多，自动重新同步 |    
-| --oplogSize arg | # 设置oplog的大小(MB) |   
-| --master | # 主库模式 |   
-| --slave | # 从库模式 |   
-| --source arg | # 从库 端口号 |   
-| --only arg | # 指定单一的数据库复制 |   
-| --slavedelay arg | # 设置从库同步主库的延迟时间|   
-| --replSet arg | # 设置副本集名称 |   
-| --configsvr | # 声明这是一个集群的config服务,默认端口27019，默认目录/data/configdb |   
-| --shardsvr | # 声明这是一个集群的分片,默认端口27018 |   
-| --noMoveParanoia | # 关闭偏执为moveChunk数据保存 |   
+  
 
 ## 添加mongodb的启动停止脚本
 groupadd -g 27017 mongod

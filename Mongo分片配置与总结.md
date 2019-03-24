@@ -141,7 +141,8 @@ db.runCommand({enablesharding:"test"});
 db.runCommand({shardcollection:"test.92a095df-42f0-4190-af25-53578c049998_1_be08757f-ef1d-411b-94cf-e607e4041cc8",key : {_id:"hashed"}})
 ```
 本地连接mongodb时，注意关闭防火墙
-## 配置文件参数解释
+## 配置文件参数解释  
+
 | 参数 | 说明 |   
 |-------------------|-------------------------------:|   
 | --quiet  | # 安静输出 |   

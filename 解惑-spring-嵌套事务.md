@@ -4,6 +4,7 @@
 绝大多数人并不能深刻理解事务声明中不同事务传播属性配置的的含义, 让我们来看一下 TransactionDefinition 接口中的定义 
 
 Java代码  收藏代码
+```
 /** 
      * Support a current transaction, create a new one if none exists. 
      * Analogous to EJB transaction attribute of the same name. 
@@ -68,7 +69,7 @@ Java代码  收藏代码
      * @see org.springframework.jdbc.datasource.DataSourceTransactionManager 
      */  
     int PROPAGATION_NESTED = 6;  
-
+```
 
 我们可以看到, 在 spring 中一共定义了六种事务传播属性, 如果你觉得看起来不够直观, 那么我来转贴一个满大街都有的翻译 
 
@@ -87,7 +88,8 @@ PROPAGATION_NESTED -- 如果当前存在事务，则在嵌套事务内执行。�
 在我所见过的误解中, 最常见的是下面这种: 
 
 引用
-假如有两个业务接口 ServiceA 和 ServiceB, 其中 ServiceA 中有一个方法实现如下 
+假如有两个业务接口 ServiceA 和 ServiceB, 其中 ServiceA 中有一个方法实现如下
+``` 
 /** 
 * 事务属性配置为 PROPAGATION_REQUIRED 
 */ 
@@ -95,6 +97,7 @@ void methodA() {
 // 调用 ServiceB 的方法 
 ServiceB.methodB(); 
 } 
+```
 
 
 那么如果 ServiceB 的 methodB  如果配置了事务, 就必须配置为 PROPAGATION_NESTED 
@@ -105,6 +108,7 @@ ServiceB.methodB();
      说了这么半天, 那到底什么是真正的事务嵌套呢, 解释之前我们来看一下  Juergen Hoeller 的原话 
 
 Juergen Hoeller 写道
+```
 PROPAGATION_REQUIRES_NEW starts a new, independent "inner" transaction for the given scope. This transaction will be committed or rolled back completely independent from the outer transaction, having its own isolation scope, its own set of locks, etc. The outer transaction will get suspended at the beginning of the inner one, and resumed once the inner one has completed. 
 
 Such independent inner transactions are for example used for id generation through manual sequences, where the access to the sequence table should happen in its own transactions, to keep the lock there as short as possible. The goal there is to avoid tying the sequence locks to the (potentially much longer running) outer transaction, with the sequence lock not getting released before completion of the outer transaction. 
@@ -114,7 +118,7 @@ PROPAGATION_NESTED on the other hand starts a "nested" transaction, which is a t
 Nested transactions essentially allow to try some execution subpaths as subtransactions: rolling back to the state at the beginning of the failed subpath, continuing with another subpath or with the main execution path there - all within one isolated transaction, and not losing any previous work done within the outer transaction. 
 
 For example, consider parsing a very large input file consisting of account transfer blocks: The entire file should essentially be parsed within one transaction, with one single commit at the end. But if a block fails, its transfers need to be rolled back, writing a failure marker somewhere. You could either start over the entire transaction every time a block fails, remembering which blocks to skip - or you mark each block as a nested transaction, only rolling back that specific set of operations, keeping the previous work of the outer transaction. The latter is of course much more efficient, in particular when a block at the end of the file fails. 
-
+```
 
 Juergen Hoeller 写道
 Rolling back the entire transaction is the choice of the demarcation code/config that started the outer transaction. 

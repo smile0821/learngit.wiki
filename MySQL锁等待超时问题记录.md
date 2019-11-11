@@ -48,5 +48,8 @@ requested_lock_id: 3669D83:49:3:4 ## 请求锁的锁ID
 blocking_trx_id:3669D82 ## 拥有锁的事务
 blocking_lock_id: 3669D82:49:3:4## 拥有锁的锁ID
 ```
+ctrl+f6
+show processlist;
+SELECT * FROM  information_schema.innodb_trx;
 
 摘自：https://blog.csdn.net/yu757371316/article/details/53524685

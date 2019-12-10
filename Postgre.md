@@ -2,7 +2,7 @@
 1. 进入高斯安装目录，并切换高斯用户
 ```
  su gdba
-``
+```
 2. 登录项目管理库
 ```
  gsql -d titan_projectmgr -p 5431

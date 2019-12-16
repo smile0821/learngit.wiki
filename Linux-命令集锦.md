@@ -102,3 +102,9 @@ scp ./mongo-linux.1.x.tar.gz titan@10.xx.xxx.xx:/u01/titan
 
 ### 解压到指定文件夹下
 tar -zxf ./mongo-linux.1.x.tar.gz -C /u01/titan/tools/
+
+### 查看mysql的安装位置
+which mysqld
+### 查询mysql使用的配置文件默认路径
+上面查询到的目录 --verbose --help | grep -A 1 'Default options'  
+eg: /usr/local/mysql/bin/mysqld --verbose --help |grep -A 1 'Default options'

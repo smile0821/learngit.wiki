@@ -33,13 +33,13 @@ chown -R mysql:mysql ./
 ./mysqld_safe --skip-grant-tables &
 ./mysql -uroot
 mysql>use mysql
-mysql>update user set authentication_string=password("Huawei@123456") where user='root';
+mysql>update user set authentication_string=password("testwy") where user='root';
 mysql>flush privileges;
 mysql>quit
 8. 重新启动mysql并修改密码
 pkill mysql
 ./mysqld_safe &
-alter user user() identified by 'Huawei@123456';
+alter user user() identified by 'testwy';
 9. 将数据分别拷贝至Master&Slave
    9.1 Master/Slave创建需要的database
        create database titan_mo default character set utf8 collate utf8_general_ci;
@@ -67,7 +67,7 @@ alter user user() identified by 'Huawei@123456';
        mysql>select * from xxx limit 10;
    9.9 Master/Slave上的数据库配置文件中的innodb_force_recovery=1注释掉，启动mysql
    9.10 分别在主从上创建titantest用户，用于读写分离
-	mysql>grant all on titan_mo.* to 'titantest'@'%' identified by 'cc08CC0834#$';
+	mysql>grant all on titan_mo.* to 'titantest'@'%' identified by 'w123456';
 	mysql>flush privileges;
 10. 配置主从
     10.1 Master服务器配置
@@ -81,8 +81,8 @@ alter user user() identified by 'Huawei@123456';
 	 expire_logs_days=7
 	 slave_skip_errors=1062
 	② 启动mysql，创建数据同步用户，并授权相应权限
-	 mysql>grant file on *.* to 'slaveuser224'@'10.22.98.224' identified by 'cc08CC0834#$';
-	 mysql>grant replication slave,replication client on *.* to 'slaveuser224'@'10.22.98.224' identified by 'cc08CC0834#$';
+	 mysql>grant file on *.* to 'slaveuser224'@'10.22.98.224' identified by 'w123456';
+	 mysql>grant replication slave,replication client on *.* to 'slaveuser224'@'10.22.98.224' identified by 'w123456';
 	 mysql>flush privileges;
 	 mysql>show master status;
 	 记录Master的position：154
@@ -97,7 +97,7 @@ alter user user() identified by 'Huawei@123456';
 	    log_slave_updates=1
 	    read_only=1
 	 ② 启动mysql，配置Slave复制
-	    mysql>change master to master_host='10.22.98.237',master_port=3306,master_user='slaveuser',master_password='cc08CC0834#$',master_log_file='master-bin_1001.000023';
+	    mysql>change master to master_host='10.22.98.237',master_port=3306,master_user='slaveuser',master_password='w123456',master_log_file='master-bin_1001.000023';
 	    mysql>start slave;
 	    mysql>show slave status;
 	    Slave_IO_Running: Yes  //此状态必须YES
@@ -127,9 +127,9 @@ alter user user() identified by 'Huawei@123456';
                 writeType="0" dbType="mysql" dbDriver="native" switchType="2" slaveThreshold="100">
                  <heartbeat>show slave status</heartbeat>
                  <writeHost host="hostM" url="192.168.1.224:3306" user="titantest"
-                        password="cc08CC0834#$">
+                        password="w123456">
                         <readHost host="hostS" url="192.168.1.148:3306" user="titantest"
-                        password="cc08CC0834#$" />
+                        password="w123456" />
                  </writeHost>
               </dataHost>
            </mycat:schema>
@@ -139,13 +139,13 @@ alter user user() identified by 'Huawei@123456';
         	<property name="defaultSqlParser">druidparser</property>
              </system>
              <user name="wrUser">
-                <property name="password">Huawei@123</property>
+                <property name="password">w123456</property>
                 <property name="schemas">testmo</property>
                 <property name="readOnly">false</property>
              </user>
 
              <user name="rUser">
-                <property name="password">Huawei@123</property>
+                <property name="password">w123456</property>
                 <property name="schemas">testmo</property>
                 <property name="readOnly">true</property>
              </user>
@@ -157,7 +157,7 @@ alter user user() identified by 'Huawei@123456';
     12.1 修改application.properties文件中连接数据库处
 	 spring.datasource.url=jdbc:mysql://10.22.98.237:8066/TESTMO?useUnicode=true&characterEncoding=utf-8&useSSL=false&useAffectedRows=true&allowMultiQueries=true&rewriteBatchedStatements=true
 	 spring.datasource.username=wrUser
-	 spring.datasource.password=Huawei@123
+	 spring.datasource.password=w123456
     12.2 启动项目
 	 查看是否能成功连接，如果不能，在防火墙中打开8066和9066端口
 	 vi /etc/sysconfig/iptables
@@ -165,7 +165,7 @@ alter user user() identified by 'Huawei@123456';
 	 重启防火墙
 
 
-grant insert,delete,update,drop,select on titan_publicbasicdata.b_p_au to 'titan'@'%' identified by 'Titan12#$';
+grant insert,delete,update,drop,select on titan_publicbasicdata.b_p_au to 'titan'@'%' identified by 'test123';
 
-grant select on titan_publicbasicdata.* to 'titan_test'@'%' identified by 'Titan12#$';
+grant select on titan_publicbasicdata.* to 'titan_test'@'%' identified by 'test123';
 

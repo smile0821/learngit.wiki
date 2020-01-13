@@ -27,4 +27,4 @@ git fetch upstream
 
 把 upstream/master 分支合并到本地 master 上，这样就完成了同步，并且不会丢掉本地修改的内容。 
 
-git merge upstream/master
+git merge upstream/develop

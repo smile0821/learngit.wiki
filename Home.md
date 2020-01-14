@@ -29,3 +29,5 @@ git fetch upstream
 把 upstream/master 分支合并到本地 master 上，这样就完成了同步，并且不会丢掉本地修改的内容。 
 
 git merge upstream/develop
+
+curl -k -v -H "Content-Type:application/json" -X POST --data '{"draftId":"32d71e73-41f0-4a08-8338-428d79f0e537","solutionId":"8246","solutionCode":"SOLN000025","draftName":"Draft","userId":"hWX433077"}' "https://10.128.246.122/projectmgr/v1/InsertDraftProject"

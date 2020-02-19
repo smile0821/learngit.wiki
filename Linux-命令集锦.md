@@ -54,11 +54,24 @@ hwclock -w
 /sbin/hwclock --systohc
 https://www.cnblogs.com/Dodge/p/4278298.html
 
-### 查看防火墙状态
-systemctl status firewalld
+### 常用防火墙命令
+1. systemctl status firewalld  //查看状态
+2. systemctl start firewalld  //启动
+3. systemctl stop firewalld  //关闭
+4. systemctl disable firewalld //开机禁用
+5. systemctl enable firewalld  //开机启用
 
-### 关闭防火墙
-systemctl stop firewalld
+### CentOS7开放6379端口
+1. firewall-cmd --zone=public --add-port=6379/tcp --permanent
+2. firewall-cmd --reload
+3. systemctl restart firewalld
+4. firewall-cmd --list-ports
+
+### 网络端口常用操作命令
+1. netstat -lnpt //查看监听的端口 (注:centos7默认没有 netstat 命令，需要安装 net-tools 工具，yum install -y net-tools)
+2. netstat -lnpt |grep 5672  //检查端口被哪个进程占用
+3. ps 6832 //查看进程的详细信息
+4. kill -9 6832 //中止进程
 
 ### 删除用户
 userdel -f mysql
